@@ -41,16 +41,19 @@ jobs:
       # so assert a non-zero count rather than trusting the exit code.
       - name: Assert the JUnit suite actually ran
         run: |
-          if [ ! -d build/test-results/test ]; then
+          # Stonecutter pilot: each node writes its own results directory
+          # (versions/<node>/build/test-results/test), so the count aggregates
+          # every node's run.
+          if ! compgen -G "versions/*/build/test-results/test" > /dev/null; then
             echo "::error::No test results directory. :test was NO-SOURCE, so nothing ran."
             exit 1
           fi
 
-          TOTAL=$(grep -ho 'tests="[0-9]*"' build/test-results/test/TEST-*.xml 2>/dev/null \
+          TOTAL=$(grep -ho 'tests="[0-9]*"' versions/*/build/test-results/test/TEST-*.xml 2>/dev/null \
                   | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
-          FAILED=$(grep -ho 'failures="[0-9]*"' build/test-results/test/TEST-*.xml 2>/dev/null \
+          FAILED=$(grep -ho 'failures="[0-9]*"' versions/*/build/test-results/test/TEST-*.xml 2>/dev/null \
                    | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
-          ERRORED=$(grep -ho 'errors="[0-9]*"' build/test-results/test/TEST-*.xml 2>/dev/null \
+          ERRORED=$(grep -ho 'errors="[0-9]*"' versions/*/build/test-results/test/TEST-*.xml 2>/dev/null \
                     | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
 
           echo "tests=$TOTAL failures=$FAILED errors=$ERRORED"

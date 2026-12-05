@@ -1,20 +1,26 @@
+// Node build script: versions/1.21.1-neoforge - Minecraft 1.21.1 on
+// NeoForge (ModDevGradle, Java 21). The repo's only target today; the
+// loader seam and the versioned-comment doctrine (the template ruling,
+// neoforge-mod-template#132) are in place for the next target.
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'com.github.spotbugs' version '6.5.13'
     id 'com.diffplug.spotless' version '8.10.4'
     id 'checkstyle'
 }
 
-version = mod_version
-group = mod_group_id
+def loader = property('loader_id')           // 'neoforge'
+def mc = property('minecraft_version')       // '1.21.1'
+
+version = property('mod_version')
+group = property('mod_group_id')
 
 base {
-    // The loader-line jar name (agents/AGENTS.md): the jar is
-    // <mod_id>-neoforge-<mc_version>-<version>.jar, and release.yml derives
-    // the same line from gradle.properties for the release tag.
-    archivesName = mod_id + '-neoforge-' + minecraft_version
+    // The line-scheme jar name (agents/AGENTS.md):
+    // <mod_id>-<loader>-<mc_version>-<version>.jar
+    archivesName = "${property('mod_id')}-${loader}-${mc}"
 }
 
 java {
@@ -67,23 +73,25 @@ neoForge {
 // Expand the ${...} placeholders in src/main/templates into the real
 // neoforge.mods.toml at build time, so mod identity is edited in one place
 // (gradle.properties) rather than duplicated in the toml.
+def modMetadataProps = [
+        minecraft_version      : property('minecraft_version'),
+        minecraft_version_range: property('minecraft_version_range'),
+        neo_version            : property('neo_version'),
+        loader_version_range   : property('loader_version_range'),
+        mod_id                 : property('mod_id'),
+        mod_name               : property('mod_name'),
+        mod_license            : property('mod_license'),
+        mod_version            : property('mod_version'),
+        mod_authors            : property('mod_authors'),
+        mod_description        : property('mod_description'),
+        pseudocore_version     : property('pseudocore_version'),
+]
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
-    def replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            mod_authors            : mod_authors,
-            mod_description        : mod_description,
-            pseudocore_version     : pseudocore_version,
-    ]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from 'src/main/templates'
+    inputs.properties modMetadataProps
+    expand modMetadataProps
+    // Root-relative: the node project dir is versions/<node>, the templates
+    // live in the root src/main/templates/<loader>.
+    from rootProject.file("src/main/templates/${loader}")
     into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 // Feed the generated metadata in as a resource dir; passing the task provider
@@ -233,6 +241,10 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    // The suite reads repo files (src/...) relative to the working directory;
+    // the node project dir is versions/<node>, so pin the CWD to the root -
+    // exactly where those paths resolved on the single-target build.
+    workingDir = rootProject.projectDir
 }
 
 // --- GameTest harness -------------------------------------------------------
@@ -291,13 +303,16 @@ publishing {
     publications {
         register('mavenJava', MavenPublication) {
             from components.java
-            artifactId = mod_id
+            artifactId = property('mod_id')
+            // Per-target GAVs in the template#126 shape: one mod_version,
+            // every target publishing distinct coordinates.
+            version = "${loader}-${mc}-${property('mod_version')}"
             pom {
-                name = mod_name
-                description = mod_description
+                name = property('mod_name')
+                description = property('mod_description')
                 licenses {
                     license {
-                        name = mod_license
+                        name = property('mod_license')
                     }
                 }
             }
@@ -328,7 +343,7 @@ spotbugs {
 }
 checkstyle {
     toolVersion = '10.21.0'
-    configFile = file('config/checkstyle/checkstyle.xml')
+    configFile = rootProject.file('config/checkstyle/checkstyle.xml')
     maxWarnings = 0
 }
 
