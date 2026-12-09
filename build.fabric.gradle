@@ -1,0 +1,99 @@
+// Node build script: versions/1.21.1-fabric - Minecraft 1.21.1 on Fabric
+// (Loom, official Mojang mappings, Java 21). The slot system on this node is
+// Accessories (via the compat layer): Curios does not ship a 1.21.1-fabric
+// build, so the AccessoriesSlotApi is wired instead of CuriosSlotApi.
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'fabric-loom'
+    id 'com.github.spotbugs' version '6.5.13'
+}
+
+def loader = property('loader_id')
+def mc = property('minecraft_version')
+
+version = property('mod_version')
+group = property('mod_group_id')
+
+base {
+    archivesName = "${property('mod_id')}-${loader}-${mc}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+// The gametest harness is neoforge-only.
+loom {
+}
+
+def modMetadataProps = [
+        minecraft_version      : property('minecraft_version'),
+        mod_id                 : property('mod_id'),
+        mod_name               : property('mod_name'),
+        mod_license            : property('mod_license'),
+        mod_version            : property('mod_version'),
+        mod_authors            : property('mod_authors'),
+        mod_description        : property('mod_description'),
+        deps_fabric_loader     : property('deps.fabric_loader'),
+]
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    inputs.properties modMetadataProps
+    expand modMetadataProps
+    from rootProject.file("src/main/templates/${loader}")
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+            artifactId = property('mod_id')
+            version = "${loader}-${mc}-${property('mod_version')}"
+            pom {
+                name = property('mod_name')
+                description = property('mod_description')
+                licenses {
+                    license {
+                        name = property('mod_license')
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = uri('https://maven.pkg.github.com/HexaHexes/pseudocore-curios')
+            credentials {
+                username = System.getenv('GITHUB_ACTOR') ?: project.findProperty('gpr.user')
+                password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
+            }
+        }
+    }
+}
+
+spotbugs {
+    effort = com.github.spotbugs.snom.Effort.MAX
+    excludeFilter = rootProject.file('config/spotbugs-exclude.xml')
+}
+
+spotbugsTest {
+    enabled = false
+}
