@@ -206,8 +206,8 @@ public final class AbilityCoreBridge {
     private static ActivationResult captureAimed(ServerPlayer player, int slot,
                                                  TargetContext.EntityHint hint) {
         var stacks = ActiveCore.stacks(player);
-        if (stacks == null || slot < 0 || slot >= stacks.getSlots()
-                || !ReleaseRecallAction.isCore(stacks.getStackInSlot(slot).getItem())) {
+        if (stacks.isEmpty() || slot < 0 || slot >= stacks.size()
+                || !ReleaseRecallAction.isCore(stacks.get(slot).getItem())) {
             // Stale cell (seeded, then emptied) or a slot that never held
             // a core: the bar shows unavailable; no message, no guessing.
             return ActivationResult.refused(ActivationOutcome.REFUSED_UNAVAILABLE);
@@ -217,7 +217,7 @@ public final class AbilityCoreBridge {
                 || !player.canInteractWithEntity(target, 1.0)) {
             return ActivationResult.refused(ActivationOutcome.REFUSED_INVALID_TARGET);
         }
-        if (PseudocoreItem.tryCapture(player, target, stacks.getStackInSlot(slot))
+        if (PseudocoreItem.tryCapture(player, target, stacks.get(slot))
                 == InteractionResult.SUCCESS) {
             return ActivationResult.ACTED;
         }

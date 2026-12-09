@@ -86,8 +86,8 @@ public final class ClientHotkey {
         if (stacks == null) {
             return false;
         }
-        for (int i = 0; i < stacks.getSlots(); i++) {
-            if (!stacks.getStackInSlot(i).isEmpty()) {
+        for (int i = 0; i < stacks.size(); i++) {
+            if (!stacks.get(i).isEmpty()) {
                 return true;
             }
         }
