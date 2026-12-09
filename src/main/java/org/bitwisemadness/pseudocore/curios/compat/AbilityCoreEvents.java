@@ -6,6 +6,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The mod-bus half of the ability-core seam (#69): definition
@@ -19,7 +20,7 @@ import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
  * each listener from its event type, and both events here are mod-bus
  * events.</p>
  */
-@EventBusSubscriber(modid = PseudocoreCurios.MOD_ID)
+@EventBusSubscriber(modid = PseudocoreCuriosConstants.MOD_ID)
 public final class AbilityCoreEvents {
 
     private AbilityCoreEvents() {

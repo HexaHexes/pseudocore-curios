@@ -14,6 +14,7 @@ import org.bitwisemadness.pseudocore.curios.compat.AbilityCoreBridge;
 import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
 import org.bitwisemadness.pseudocore.curios.linkage.LinkageManager;
 import org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * Server-side wiring for linkage tracking and the press triggers (#8, #34).
@@ -25,7 +26,7 @@ import org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent;
  * All are game-bus listeners, routed automatically by
  * {@code AutomaticEventSubscriber} as in the base repo.</p>
  */
-@EventBusSubscriber(modid = PseudocoreCurios.MOD_ID)
+@EventBusSubscriber(modid = PseudocoreCuriosConstants.MOD_ID)
 public final class PseudocoreCuriosEvents {
 
     private PseudocoreCuriosEvents() {

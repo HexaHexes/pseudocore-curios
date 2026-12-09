@@ -7,6 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The linkage API (#8): three sides of one identity - a stamp on the core, a
@@ -56,7 +57,7 @@ public final class LinkageManager {
             }
             String evicted = oldest.next();
             oldest.remove();
-            PseudocoreCurios.LOGGER.debug("Evicted oldest linkage {} (cap {})",
+            PseudocoreCuriosConstants.LOGGER.debug("Evicted oldest linkage {} (cap {})",
                     evicted, ModAttachments.MAX_LINKAGES);
         }
         return linkage;

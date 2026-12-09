@@ -16,6 +16,7 @@ import org.bitwisemadness.pseudocore.curios.death.DeadMobComponent;
 import org.bitwisemadness.pseudocore.curios.linkage.ModLinkageComponents;
 import org.bitwisemadness.pseudocore.registry.ModDataComponents;
 import org.bitwisemadness.pseudocore.util.OrbColors;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The client half of death-preserve (#14): the dead-core tint and the
@@ -57,7 +58,7 @@ public final class DeathCoreClient {
     private static void onRegisterColors(RegisterColorHandlersEvent.Item event) {
         Item[] cores = BuiltInRegistries.ITEM.stream()
                 .filter(item -> BuiltInRegistries.ITEM.getKey(item)
-                        .getNamespace().equals(PseudocoreCurios.MOD_ID))
+                        .getNamespace().equals(PseudocoreCuriosConstants.MOD_ID))
                 .toArray(Item[]::new);
         if (cores.length == 0) {
             return;

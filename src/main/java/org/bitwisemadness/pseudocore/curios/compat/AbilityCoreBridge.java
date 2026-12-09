@@ -35,6 +35,7 @@ import org.bitwisemadness.pseudocore.curios.ActiveCore;
 import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
 import org.bitwisemadness.pseudocore.item.PseudocoreItem;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The ability-core seam (#69/#71): registers {@code pseudocore_curios:press}
@@ -64,7 +65,7 @@ public final class AbilityCoreBridge {
 
     /** The press ability's id (registered on core's abilities registry). */
     public static final ResourceLocation PRESS_ID = ResourceLocation.fromNamespaceAndPath(
-            PseudocoreCurios.MOD_ID, "press");
+            PseudocoreCuriosConstants.MOD_ID, "press");
 
     /** XP one press grants (REQ-CORE-12); packs retune it via the datapack overlay. */
     public static final double PRESS_XP = 10.0;
@@ -111,7 +112,7 @@ public final class AbilityCoreBridge {
                         displayKey,
                         ResourceLocation.fromNamespaceAndPath("pseudocore",
                                 "textures/item/copper_pseudocore.png"),
-                        ResourceLocation.fromNamespaceAndPath(PseudocoreCurios.MOD_ID, "core"),
+                        ResourceLocation.fromNamespaceAndPath(PseudocoreCuriosConstants.MOD_ID, "core"),
                         ActivationType.INSTANT,
                         List.of(),
                         ConsumptionStrategies.ALL,
