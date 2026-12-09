@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.client;
 
 import net.minecraft.ChatFormatting;
@@ -90,3 +91,4 @@ public final class DeathCoreClient {
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
 }
+//?}

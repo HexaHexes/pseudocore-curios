@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -119,3 +120,4 @@ public final class PseudocoreCuriosEvents {
         }
     }
 }
+//?}

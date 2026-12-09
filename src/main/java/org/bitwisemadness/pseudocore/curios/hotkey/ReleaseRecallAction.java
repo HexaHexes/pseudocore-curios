@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.hotkey;
 
 import java.util.UUID;
@@ -368,3 +369,4 @@ public final class ReleaseRecallAction {
                 .getNamespace().equals(org.bitwisemadness.pseudocore.Pseudocore.MOD_ID);
     }
 }
+//?}

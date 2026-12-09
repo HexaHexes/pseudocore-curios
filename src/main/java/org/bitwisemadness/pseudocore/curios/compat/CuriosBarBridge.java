@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.compat;
 
 import net.minecraft.resources.ResourceLocation;
@@ -95,3 +96,4 @@ public final class CuriosBarBridge {
         });
     }
 }
+//?}

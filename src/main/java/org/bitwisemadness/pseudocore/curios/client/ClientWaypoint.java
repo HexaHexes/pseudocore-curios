@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.client;
 
 import net.minecraft.core.registries.Registries;
@@ -103,3 +104,4 @@ public final class ClientWaypoint {
         }
     }
 }
+//?}

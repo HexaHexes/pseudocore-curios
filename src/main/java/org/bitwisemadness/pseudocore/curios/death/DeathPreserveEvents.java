@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.death;
 
 import java.util.UUID;
@@ -246,3 +247,4 @@ public final class DeathPreserveEvents {
                         record.name(), "a " + damageType.getPath().replace('_', ' ')), true);
     }
 }
+//?}

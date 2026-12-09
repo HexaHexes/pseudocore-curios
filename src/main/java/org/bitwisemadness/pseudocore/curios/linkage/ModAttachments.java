@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.linkage;
 
 import com.mojang.serialization.Codec;
@@ -96,3 +97,4 @@ public final class ModAttachments {
         player.setData(ACTIVE_CORE_INDEX.get(), index);
     }
 }
+//?}

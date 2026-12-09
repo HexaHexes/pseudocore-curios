@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.compat;
 
 import java.util.List;
@@ -254,3 +255,4 @@ public final class AbilityCoreBridge {
                         : AvailabilityState.unavailable("no active core"));
     }
 }
+//?}

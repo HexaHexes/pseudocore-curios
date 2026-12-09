@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.compat;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -61,3 +62,4 @@ public final class CuriosBarEvents {
         }
     }
 }
+//?}

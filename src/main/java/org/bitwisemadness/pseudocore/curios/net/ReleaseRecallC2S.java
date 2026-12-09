@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -58,3 +59,4 @@ public record ReleaseRecallC2S() implements CustomPacketPayload {
         });
     }
 }
+//?}

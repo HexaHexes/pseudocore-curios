@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -53,3 +54,4 @@ public record UnreachableRecallS2C(String name, int x, int y, int z, String dime
         context.enqueueWork(() -> ClientWaypoint.mark(payload));
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.compat;
 
 import net.neoforged.bus.api.SubscribeEvent;
@@ -46,3 +47,4 @@ public final class AbilityCoreEvents {
         }
     }
 }
+//?}

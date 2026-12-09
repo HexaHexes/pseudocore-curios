@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios;
 
 import com.mojang.logging.LogUtils;
@@ -60,3 +61,4 @@ public final class PseudocoreCurios {
         LOGGER.info("Pseudocore Curios initialized");
     }
 }
+//?}
