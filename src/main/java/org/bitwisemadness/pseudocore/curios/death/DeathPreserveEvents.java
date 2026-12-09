@@ -151,12 +151,12 @@ public final class DeathPreserveEvents {
         var stacks = ActiveCore.stacks(player);
         if (stacks != null) {
             int active = ActiveCore.resolveIndex(stacks, ModAttachments.activeCoreIndex(player));
-            if (active >= 0 && isPreservable(stacks.getStackInSlot(active), linkage)) {
-                return stacks.getStackInSlot(active);
+            if (active >= 0 && isPreservable(stacks.get(active), linkage)) {
+                return stacks.get(active);
             }
-            for (int i = 0; i < stacks.getSlots(); i++) {
-                if (i != active && isPreservable(stacks.getStackInSlot(i), linkage)) {
-                    return stacks.getStackInSlot(i);
+            for (int i = 0; i < stacks.size(); i++) {
+                if (i != active && isPreservable(stacks.get(i), linkage)) {
+                    return stacks.get(i);
                 }
             }
         }

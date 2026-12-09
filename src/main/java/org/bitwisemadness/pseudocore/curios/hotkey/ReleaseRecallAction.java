@@ -130,7 +130,7 @@ public final class ReleaseRecallAction {
         if (index < 0) {
             return refuse(player, Refusal.NO_CORE);
         }
-        ItemStack stack = stacks.getStackInSlot(index);
+        ItemStack stack = stacks.get(index);
         if (!isCore(stack.getItem())) {
             return refuse(player, Refusal.NOT_CORE);
         }
@@ -149,10 +149,10 @@ public final class ReleaseRecallAction {
      */
     public static Refusal handleSlot(ServerPlayer player, int slot) {
         var stacks = ActiveCore.stacks(player);
-        if (stacks == null || slot < 0 || slot >= stacks.getSlots()) {
+        if (stacks == null || slot < 0 || slot >= stacks.size()) {
             return refuse(player, Refusal.NO_SLOT);
         }
-        ItemStack stack = stacks.getStackInSlot(slot);
+        ItemStack stack = stacks.get(slot);
         if (stack.isEmpty()) {
             return refuse(player, Refusal.NO_CORE);
         }

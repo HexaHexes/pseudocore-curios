@@ -37,6 +37,11 @@ public final class PseudocoreCurios {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public PseudocoreCurios(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        // Wire the slot adapter: Curios is the mod's primary slot system on
+        // neoforge/forge. On fabric, the AccessoriesSlotApi takes its place
+        // (Phase 2) and the entrypoint is a ModInitializer instead of @Mod.
+        org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApiHolder.set(
+                new org.bitwisemadness.pseudocore.curios.slot.CuriosSlotApi(SLOT_ID, SLOT_COUNT));
         org.bitwisemadness.pseudocore.curios.linkage.ModAttachments.ATTACHMENT_TYPES.register(modBus);
         org.bitwisemadness.pseudocore.curios.linkage.ModLinkageComponents.DATA_COMPONENTS.register(modBus);
         org.bitwisemadness.pseudocore.curios.PseudocoreCuriosConfig.register(container);
