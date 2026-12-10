@@ -1,14 +1,20 @@
-package org.bitwisemadness.pseudocore.curios.slot;
+//? if fabric {
+/*package org.bitwisemadness.pseudocore.curios.slot;
 
+import io.wispforest.accessories.api.AccessoriesCapability;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * The Accessories implementation of {@link PseudocoreSlotApi} (fabric node).
- * The method bodies are stubs pending the Accessories API integration
- * (the Loom build resolves the Accessories jar, and the API surface is
- * available for the real implementation).
- */
+/^*
+ * The Accessories implementation of {@link PseudocoreSlotApi} (the fabric
+ * node): reads the pseudocore slot group's stacks through the entity's
+ * Accessories capability. Curios does not ship a 1.21.1-fabric build, so
+ * Accessories is the slot system here.
+ *
+ * <p>Read-only by design, exactly like the Curios adapter: the mod reads
+ * what the player equipped and never writes the slot inventory.</p>
+ ^/
 public final class AccessoriesSlotApi implements PseudocoreSlotApi {
 
     private final String slotId;
@@ -21,8 +27,19 @@ public final class AccessoriesSlotApi implements PseudocoreSlotApi {
 
     @Override
     public ItemStack getSlotStack(LivingEntity entity, int index) {
-        // Phase 2b: implement with the Accessories API
-        return ItemStack.EMPTY;
+        var capability = AccessoriesCapability.get(entity);
+        if (capability == null) {
+            return ItemStack.EMPTY;
+        }
+        var container = capability.getContainers().get(slotId);
+        if (container == null) {
+            return ItemStack.EMPTY;
+        }
+        Container accessories = container.getAccessories();
+        if (index < 0 || index >= accessories.getContainerSize()) {
+            return ItemStack.EMPTY;
+        }
+        return accessories.getItem(index);
     }
 
     @Override
@@ -37,7 +54,9 @@ public final class AccessoriesSlotApi implements PseudocoreSlotApi {
 
     @Override
     public boolean hasSlot(LivingEntity entity) {
-        // Phase 2b: implement with the Accessories API
-        return false;
+        var capability = AccessoriesCapability.get(entity);
+        return capability != null && capability.getContainers().containsKey(slotId);
     }
 }
+
+*///?}
