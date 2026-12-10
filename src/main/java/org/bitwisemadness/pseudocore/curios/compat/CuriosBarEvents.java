@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.compat;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -5,8 +6,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The ability-hotbar seam's event half (#72): registration at common
@@ -21,7 +22,7 @@ import top.theillusivec4.curios.api.event.CurioChangeEvent;
  * places each listener from its event type - {@code FMLCommonSetupEvent}
  * on the mod bus, the rest on the game bus.</p>
  */
-@EventBusSubscriber(modid = PseudocoreCurios.MOD_ID)
+@EventBusSubscriber(modid = PseudocoreCuriosConstants.MOD_ID)
 public final class CuriosBarEvents {
 
     private CuriosBarEvents() {
@@ -56,8 +57,9 @@ public final class CuriosBarEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        if (PseudocoreCurios.SLOT_ID.equals(event.getIdentifier())) {
+        if (PseudocoreCuriosConstants.SLOT_ID.equals(event.getIdentifier())) {
             CuriosBarBridge.seed(player);
         }
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.linkage;
 
 import com.mojang.serialization.Codec;
@@ -56,3 +57,4 @@ public final class ModLinkageComponents {
     private ModLinkageComponents() {
     }
 }
+//?}

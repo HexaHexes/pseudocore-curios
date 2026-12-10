@@ -4,14 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.bitwisemadness.pseudocore.curios.linkage.ModAttachments;
 import org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApiHolder;
 import org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApi;
+import org.bitwisemadness.pseudocore.curios.shared.ActiveCoreIndex;
 
 /**
  * The active core (#71): which of the six slots the press acts
  * on and the bar frames. The selection is server-authoritative
- * (a synced player attachment, see {@link ModAttachments}), but resolution
+ * (a synced player attachment), but resolution
  * is a pure read - raw index clamped to the live slot count, falling back
  * to the first non-empty slot, so removing the active core can never
  * strand the selection on an empty one.
@@ -82,7 +82,7 @@ public final class ActiveCore {
     /** {@link #resolveIndex(List, int)} for a player: live stacks + stored selection. */
     public static int resolveIndex(Player player) {
         List<ItemStack> stacks = stacks(player);
-        return stacks.isEmpty() ? -1 : resolveIndex(stacks, ModAttachments.activeCoreIndex(player));
+        return stacks.isEmpty() ? -1 : resolveIndex(stacks, ActiveCoreIndex.get(player));
     }
 
     /** The stack the press acts on, or EMPTY when no slot holds anything (#71). */
@@ -91,7 +91,7 @@ public final class ActiveCore {
         if (stacks.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        int index = resolveIndex(stacks, ModAttachments.activeCoreIndex(player));
+        int index = resolveIndex(stacks, ActiveCoreIndex.get(player));
         return index < 0 ? ItemStack.EMPTY : stacks.get(index);
     }
 

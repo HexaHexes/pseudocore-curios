@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios;
 
 import java.util.List;
@@ -122,3 +123,4 @@ public final class PseudocoreCuriosConfig {
         }
     }
 }
+//?}

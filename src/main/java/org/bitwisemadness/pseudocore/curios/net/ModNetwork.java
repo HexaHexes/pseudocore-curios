@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -32,3 +33,4 @@ public final class ModNetwork {
                 UnreachableRecallS2C::handle);
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.client;
 
 import net.minecraft.client.KeyMapping;
@@ -94,3 +95,4 @@ public final class ClientHotkey {
         return false;
     }
 }
+//?}

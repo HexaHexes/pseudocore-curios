@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -8,9 +9,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.bitwisemadness.abilitycore.api.MasteryAwards;
 import org.bitwisemadness.abilitycore.api.MasteryTrigger;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.compat.AbilityCoreBridge;
 import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * Client to server: "the release/recall hotkey was pressed" (#11).
@@ -25,7 +26,7 @@ import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
 public record ReleaseRecallC2S() implements CustomPacketPayload {
 
     public static final Type<ReleaseRecallC2S> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath(PseudocoreCurios.MOD_ID, "release_recall"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(PseudocoreCuriosConstants.MOD_ID, "release_recall"));
 
     /** Empty payload: a unit codec writes and reads nothing. */
     public static final StreamCodec<RegistryFriendlyByteBuf, ReleaseRecallC2S> STREAM_CODEC =
@@ -58,3 +59,4 @@ public record ReleaseRecallC2S() implements CustomPacketPayload {
         });
     }
 }
+//?}

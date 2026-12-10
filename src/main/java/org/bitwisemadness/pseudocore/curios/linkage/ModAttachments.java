@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.linkage;
 
 import com.mojang.serialization.Codec;
@@ -9,6 +10,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.bitwisemadness.pseudocore.curios.shared.ActiveCoreIndex;
 
 /**
  * This addon's per-player attachments: the linkage map (#8) and the
@@ -77,6 +79,13 @@ public final class ModAttachments {
                             .sync(ByteBufCodecs.VAR_INT)
                             .build());
 
+    static {
+        // The shared read seam (ActiveCoreIndex.get) delegates to the
+        // attachment-backed value here; the fabric node wires its own
+        // implementation when its target lands (Phase 2c).
+        ActiveCoreIndex.ModAttachmentsDelegate.set(ModAttachments::activeCoreIndex);
+    }
+
     private ModAttachments() {
     }
 
@@ -96,3 +105,4 @@ public final class ModAttachments {
         player.setData(ACTIVE_CORE_INDEX.get(), index);
     }
 }
+//?}

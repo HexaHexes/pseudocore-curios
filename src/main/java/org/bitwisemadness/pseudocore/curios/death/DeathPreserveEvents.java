@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.death;
 
 import java.util.UUID;
@@ -14,17 +15,17 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import org.bitwisemadness.pseudocore.curios.ActiveCore;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.PseudocoreCuriosConfig;
 import org.bitwisemadness.pseudocore.curios.linkage.LinkageManager;
 import org.bitwisemadness.pseudocore.curios.linkage.LinkageRecord;
-import org.bitwisemadness.pseudocore.curios.linkage.ModAttachments;
 import org.bitwisemadness.pseudocore.curios.linkage.ModLinkageComponents;
 import org.bitwisemadness.pseudocore.item.PseudocoreItem;
 import org.bitwisemadness.pseudocore.item.component.ContainedMobComponent;
 import org.bitwisemadness.pseudocore.registry.ModDataComponents;
 import org.bitwisemadness.pseudocore.registry.ModEnchantments;
 import org.bitwisemadness.pseudocore.util.IafHornAccess;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
+import org.bitwisemadness.pseudocore.curios.shared.ActiveCoreIndex;
 
 /**
  * The death-preserve hook (#14): a tracked mob about to die from a
@@ -64,7 +65,7 @@ import org.bitwisemadness.pseudocore.util.IafHornAccess;
  * A corpse in an unloaded chunk is skipped: no force-loads on a damage
  * event, the same locked rule as recall.</p>
  */
-@EventBusSubscriber(modid = PseudocoreCurios.MOD_ID)
+@EventBusSubscriber(modid = PseudocoreCuriosConstants.MOD_ID)
 public final class DeathPreserveEvents {
 
     private DeathPreserveEvents() {
@@ -150,7 +151,7 @@ public final class DeathPreserveEvents {
         // then every slot: a core moved between slots is still findable.
         var stacks = ActiveCore.stacks(player);
         if (stacks != null) {
-            int active = ActiveCore.resolveIndex(stacks, ModAttachments.activeCoreIndex(player));
+            int active = ActiveCore.resolveIndex(stacks, ActiveCoreIndex.get(player));
             if (active >= 0 && isPreservable(stacks.get(active), linkage)) {
                 return stacks.get(active);
             }
@@ -246,3 +247,4 @@ public final class DeathPreserveEvents {
                         record.name(), "a " + damageType.getPath().replace('_', ' ')), true);
     }
 }
+//?}

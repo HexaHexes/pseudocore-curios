@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import org.bitwisemadness.abilityhotbar.content.HotbarContentProvider;
 import org.bitwisemadness.pseudocore.curios.ActiveCore;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * What the addon's curios bar shows (#72): the six Curios slots,
@@ -28,12 +28,12 @@ public final class CuriosBarContentProvider implements HotbarContentProvider {
     public int slotCount() {
         // Six positional cells always: without a player (or without the
         // slot) every cell is simply empty, and ContentPlan requires [1, 18].
-        return PseudocoreCurios.SLOT_COUNT;
+        return PseudocoreCuriosConstants.SLOT_COUNT;
     }
 
     @Override
     public ItemStack slotStack(int index) {
-        if (index < 0 || index >= PseudocoreCurios.SLOT_COUNT) {
+        if (index < 0 || index >= PseudocoreCuriosConstants.SLOT_COUNT) {
             return ItemStack.EMPTY;
         }
         var player = Minecraft.getInstance().player;

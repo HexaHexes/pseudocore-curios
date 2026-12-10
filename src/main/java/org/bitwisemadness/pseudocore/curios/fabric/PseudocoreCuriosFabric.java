@@ -1,0 +1,23 @@
+//? if fabric {
+/*package org.bitwisemadness.pseudocore.curios.fabric;
+
+import net.fabricmc.api.ModInitializer;
+import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
+import org.bitwisemadness.pseudocore.curios.slot.AccessoriesSlotApi;
+import org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApiHolder;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
+
+/^*
+ * The fabric entrypoint: wires the Accessories slot adapter (Curios doesn't
+ * ship for fabric) and the mod identity constants.
+ ^/
+public final class PseudocoreCuriosFabric implements ModInitializer {
+
+    @Override
+    public void onInitialize() {
+        PseudocoreSlotApiHolder.set(new AccessoriesSlotApi(
+                PseudocoreCuriosConstants.SLOT_ID, PseudocoreCuriosConstants.SLOT_COUNT));
+        PseudocoreCuriosConstants.LOGGER.info("Pseudocore Curios (fabric) initialized - slot system: Accessories");
+    }
+}
+*///?}

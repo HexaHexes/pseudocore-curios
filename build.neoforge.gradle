@@ -291,6 +291,14 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     }
 }
 
+// Stonecutter's generated sources must exist before MDG's pipeline runs
+// (the same bridge mob-info-common's neoforge node carries): without it the
+// compile tasks read the shared src/ directly and the versioned comments
+// never apply.
+tasks.matching { it.name == 'createMinecraftArtifacts' }.configureEach {
+    dependsOn 'stonecutterGenerate'
+}
+
 // --- Publishing -------------------------------------------------------------
 
 // Every repo in the org publishes its artifact to the org's GitHub Packages

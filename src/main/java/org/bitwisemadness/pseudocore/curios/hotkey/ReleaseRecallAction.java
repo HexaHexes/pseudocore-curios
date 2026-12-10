@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.hotkey;
 
 import java.util.UUID;
@@ -21,12 +22,12 @@ import org.bitwisemadness.pseudocore.curios.ActiveCore;
 import org.bitwisemadness.pseudocore.curios.compat.AbilityCoreBridge;
 import org.bitwisemadness.pseudocore.curios.linkage.LinkageManager;
 import org.bitwisemadness.pseudocore.curios.linkage.LinkageRecord;
-import org.bitwisemadness.pseudocore.curios.linkage.ModAttachments;
 import org.bitwisemadness.pseudocore.curios.linkage.ModLinkageComponents;
 import org.bitwisemadness.pseudocore.curios.net.UnreachableRecallS2C;
 import org.bitwisemadness.pseudocore.item.PseudocoreItem;
 import org.bitwisemadness.pseudocore.registry.ModDataComponents;
 import org.bitwisemadness.pseudocore.util.IafHornAccess;
+import org.bitwisemadness.pseudocore.curios.shared.ActiveCoreIndex;
 
 /**
  * The server side of the release/recall hotkey (#11): what one validated press
@@ -126,7 +127,7 @@ public final class ReleaseRecallAction {
         // Resolve the active core (#71): clamped selection, falling back
         // to the first non-empty slot so an emptied selection never
         // strands the press - -1 only when every slot is empty.
-        int index = ActiveCore.resolveIndex(stacks, ModAttachments.activeCoreIndex(player));
+        int index = ActiveCore.resolveIndex(stacks, ActiveCoreIndex.get(player));
         if (index < 0) {
             return refuse(player, Refusal.NO_CORE);
         }
@@ -368,3 +369,4 @@ public final class ReleaseRecallAction {
                 .getNamespace().equals(org.bitwisemadness.pseudocore.Pseudocore.MOD_ID);
     }
 }
+//?}

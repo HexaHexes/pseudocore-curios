@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.compat;
 
 import net.minecraft.resources.ResourceLocation;
@@ -10,9 +11,9 @@ import org.bitwisemadness.abilityhotbar.content.HotbarContentProviders;
 import org.bitwisemadness.abilityhotbar.registry.AbilityBarScopes;
 import org.bitwisemadness.abilityhotbar.state.SeededAssignments;
 import org.bitwisemadness.pseudocore.curios.ActiveCore;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.client.CuriosBarContentProvider;
 import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The ability-hotbar seam (#72): the addon's own non-assignable curios
@@ -34,7 +35,7 @@ public final class CuriosBarBridge {
 
     /** The addon's bar id: registered non-assignable, cells = Curios slots. */
     public static final ResourceLocation CURIO_BAR = ResourceLocation.fromNamespaceAndPath(
-            PseudocoreCurios.MOD_ID, "curios");
+            PseudocoreCuriosConstants.MOD_ID, "curios");
 
     /** Display name for the switch toast (and any future surface). */
     public static final String BAR_NAME_KEY = "pseudocore_curios.bar.curios";
@@ -87,7 +88,7 @@ public final class CuriosBarBridge {
         if (!isLoaded()) {
             return;
         }
-        SeededAssignments.seedAll(player, CURIO_BAR, PseudocoreCurios.SLOT_COUNT, slot -> {
+        SeededAssignments.seedAll(player, CURIO_BAR, PseudocoreCuriosConstants.SLOT_COUNT, slot -> {
             ItemStack stack = ActiveCore.slotStack(player, slot);
             return ReleaseRecallAction.isCore(stack.getItem())
                     ? AbilityCoreBridge.PRESS_ID.toString()
@@ -95,3 +96,4 @@ public final class CuriosBarBridge {
         });
     }
 }
+//?}

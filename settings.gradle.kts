@@ -26,6 +26,8 @@ stonecutter {
         // targets: add a versions/<node>/gradle.properties, a node line here,
         // and (for a new loader) a build.<loader>.gradle.
         version("1.21.1-neoforge", "1.21.1").buildscript = "build.neoforge.gradle"
+        // The fabric node: registered when the cross-reference conditioning lands (Phase 2c).
+        // version("1.21.1-fabric", "1.21.1").buildscript = "build.fabric.gradle"
         vcsVersion = "1.21.1-neoforge"
     }
 }

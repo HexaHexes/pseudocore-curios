@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -6,8 +7,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.client.ClientWaypoint;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * Server to client: "the recall found nothing - here is where the mob was
@@ -29,7 +30,7 @@ public record UnreachableRecallS2C(String name, int x, int y, int z, String dime
         implements CustomPacketPayload {
 
     public static final Type<UnreachableRecallS2C> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath(PseudocoreCurios.MOD_ID, "unreachable_recall"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(PseudocoreCuriosConstants.MOD_ID, "unreachable_recall"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, UnreachableRecallS2C> STREAM_CODEC =
             StreamCodec.composite(
@@ -53,3 +54,4 @@ public record UnreachableRecallS2C(String name, int x, int y, int z, String dime
         context.enqueueWork(() -> ClientWaypoint.mark(payload));
     }
 }
+//?}

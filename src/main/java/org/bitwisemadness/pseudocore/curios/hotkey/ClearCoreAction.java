@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.hotkey;
 
 import java.util.HashMap;
@@ -122,3 +123,4 @@ public final class ClearCoreAction {
         org.bitwisemadness.pseudocore.util.GearEvolutionBridge.clearSpecialization(stack);
     }
 }
+//?}

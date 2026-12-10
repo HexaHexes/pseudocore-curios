@@ -9,6 +9,7 @@ plugins {
     // ModDevGradle is used today; LegacyForge (forge <= 1.20.1) and Loom
     // (fabric) join when this repo grows those targets.
     id("net.neoforged.moddev") version "2.0.148" apply false
+    id("fabric-loom") version "1.13-SNAPSHOT" apply false
 }
 
 stonecutter active file(".sc_active_version")

@@ -1,9 +1,11 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios;
 
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * Pseudocore Curios entry point.
@@ -15,7 +17,7 @@ import org.slf4j.Logger;
  * core tier) - Tensura-side integration lives here rather than in base
  * Pseudocore, mirroring how the wallet chains ship in lightmans-tensura.</p>
  */
-@Mod(PseudocoreCurios.MOD_ID)
+@Mod(PseudocoreCuriosConstants.MOD_ID)
 public final class PseudocoreCurios {
 
     public static final String MOD_ID = "pseudocore_curios";
@@ -60,3 +62,4 @@ public final class PseudocoreCurios {
         LOGGER.info("Pseudocore Curios initialized");
     }
 }
+//?}

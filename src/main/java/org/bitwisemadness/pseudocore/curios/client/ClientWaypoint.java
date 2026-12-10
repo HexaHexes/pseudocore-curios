@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.client;
 
 import net.minecraft.core.registries.Registries;
@@ -5,7 +6,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.net.UnreachableRecallS2C;
 import xaero.common.minimap.waypoints.Waypoint;
 import xaero.common.minimap.waypoints.WaypointWorld;
@@ -14,6 +14,7 @@ import xaero.hud.minimap.BuiltInHudModules;
 import xaero.hud.minimap.waypoint.WaypointColor;
 import xaero.hud.minimap.waypoint.WaypointPurpose;
 import xaero.hud.minimap.waypoint.set.WaypointSet;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
  * The only class that imports Xaero's Minimap (#13): drops a waypoint at
@@ -97,9 +98,10 @@ public final class ClientWaypoint {
             set.add(waypoint, true);
             manager.getWorldManagerIO().saveWorld(world);
         } catch (Throwable xaeroNoise) {
-            PseudocoreCurios.LOGGER.warn(
+            PseudocoreCuriosConstants.LOGGER.warn(
                     "Could not drop the recall waypoint at {} in {}: {}",
                     payload.name(), payload.dimension(), xaeroNoise.toString());
         }
     }
 }
+//?}
