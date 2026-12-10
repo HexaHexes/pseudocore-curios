@@ -4,16 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.bitwisemadness.pseudocore.curios.linkage.ModAttachments;
 import org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApiHolder;
 import org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApi;
-import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 import org.bitwisemadness.pseudocore.curios.shared.ActiveCoreIndex;
 
 /**
  * The active core (#71): which of the six slots the press acts
  * on and the bar frames. The selection is server-authoritative
- * (a synced player attachment, see {@link ModAttachments}), but resolution
+ * (a synced player attachment), but resolution
  * is a pure read - raw index clamped to the live slot count, falling back
  * to the first non-empty slot, so removing the active core can never
  * strand the selection on an empty one.
@@ -42,7 +40,7 @@ public final class ActiveCore {
     public static List<ItemStack> stacks(Player player) {
         var api = PseudocoreSlotApiHolder.get();
         // Null when the slot doesn't exist at all (the old IDynamicStackHandler
-        // returned null here too) â€” the callers' null checks distinguish
+        // returned null here too) — the callers' null checks distinguish
         // "no slot" from "slot exists but empty".
         if (!api.hasSlot(player)) {
             return null;

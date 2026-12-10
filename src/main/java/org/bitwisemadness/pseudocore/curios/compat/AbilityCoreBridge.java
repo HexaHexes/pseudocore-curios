@@ -32,7 +32,6 @@ import org.bitwisemadness.abilitycore.api.Metric;
 import org.bitwisemadness.abilitycore.api.TargetContext;
 import org.bitwisemadness.abilitycore.api.VisibilityHandlers;
 import org.bitwisemadness.pseudocore.curios.ActiveCore;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
 import org.bitwisemadness.pseudocore.item.PseudocoreItem;
 import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
