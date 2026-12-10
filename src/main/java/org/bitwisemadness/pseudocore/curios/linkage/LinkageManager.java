@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.linkage;
 
 import java.util.Iterator;
@@ -107,3 +108,4 @@ public final class LinkageManager {
         return tag.contains(TAG_KEY) ? tag.getCompound(TAG_KEY) : null;
     }
 }
+//?}
