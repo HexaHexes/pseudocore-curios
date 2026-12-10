@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.slot;
 
 import net.minecraft.world.entity.LivingEntity;
@@ -59,3 +60,4 @@ public final class CuriosSlotApi implements PseudocoreSlotApi {
                 .orElse(false);
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.client;
 
 import net.minecraft.client.Minecraft;
@@ -40,3 +41,4 @@ public final class CuriosBarContentProvider implements HotbarContentProvider {
         return player == null ? ItemStack.EMPTY : ActiveCore.slotStack(player, index);
     }
 }
+//?}

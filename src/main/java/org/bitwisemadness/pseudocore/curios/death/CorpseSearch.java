@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.death;
 
 import de.maxhenkel.corpse.corelib.death.Death;
@@ -64,3 +65,4 @@ final class CorpseSearch {
         return null;
     }
 }
+//?}

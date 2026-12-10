@@ -2,7 +2,6 @@
 /*package org.bitwisemadness.pseudocore.curios.fabric;
 
 import net.fabricmc.api.ModInitializer;
-import org.bitwisemadness.pseudocore.curios.PseudocoreCurios;
 import org.bitwisemadness.pseudocore.curios.slot.AccessoriesSlotApi;
 import org.bitwisemadness.pseudocore.curios.slot.PseudocoreSlotApiHolder;
 import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
