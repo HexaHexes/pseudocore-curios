@@ -79,11 +79,11 @@ import net.minecraft.resources.ResourceLocation;
  ^/
 public final class ModLinkageComponents {
 
-    /**
+    /^*
      * String-encoded UUID: the vanilla UUID codec writes an int-array tag,
      * which is opaque in every inspection tool a player or mod author will
      * ever open; a string reads as itself.
-     */
+     ^/
     private static final Codec<UUID> STRING_UUID = Codec.STRING.xmap(
             UUID::fromString, UUID::toString);
 
@@ -115,7 +115,7 @@ public final class ModLinkageComponents {
         }
     }
 
-    /** The holder shape mirrors the neoforge DeferredHolder's get(). */
+    /^* The holder shape mirrors the neoforge DeferredHolder's get(). ^/
     public static final class Holder<T> {
         private final DataComponentType<T> type;
 
