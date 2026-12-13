@@ -56,6 +56,9 @@ repositories {
     maven { url = 'https://maven.wispforest.io/releases' }
     maven { url = 'https://maven.fabricmc.net' }
     mavenCentral()
+    // Xaero's Minimap: the waypoint hop's compile target (the author's own
+    // maven; the documented fabric coordinate shape).
+    maven { url = 'https://chocolateminecraft.com/maven' }
     // The parent mod's fabric build resolves from its own GitHub Packages
     // maven (the neoforge node already reads the bare-coordinate twin).
     maven {
@@ -85,6 +88,13 @@ dependencies {
     // on accessories). The pin tracks the newest 1.21.1-fabric line.
     def accessoriesVersion = '1.1.0-beta.51+1.21.1'
     modCompileOnly "io.wispforest:accessories-fabric:${accessoriesVersion}"
+
+    // Xaero's Minimap: the waypoint hop's compile target. Compile-only for
+    // the same reason as Accessories - the player's game supplies it, and
+    // the hop degrades to a no-op without it (the runtime gate is
+    // FabricLoader, not the metadata).
+    def xaeroMinimapVersion = '26.6.0'
+    modCompileOnly "xaero.minimap:xaerominimap-fabric-1.21.1:${xaeroMinimapVersion}"
 }
 
 publishing {
