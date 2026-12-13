@@ -123,4 +123,98 @@ public final class ClearCoreAction {
         org.bitwisemadness.pseudocore.util.GearEvolutionBridge.clearSpecialization(stack);
     }
 }
-//?}
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.curios.hotkey;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import org.bitwisemadness.pseudocore.curios.PseudocoreCuriosConfig;
+import org.bitwisemadness.pseudocore.curios.linkage.ModLinkageComponents;
+import org.bitwisemadness.pseudocore.registry.ModDataComponents;
+
+/^*
+ * Sneak + right-click on air clears the core (#15) on fabric: the same
+ * decision table as the neoforge side, with two substitutions for what this
+ * loader does not have yet:
+ *
+ * <ul>
+ *   <li>the dragon line is absent from the parent's fabric build, so "live"
+     *   means the beast line's storage only;</li>
+ *   <li>the Gear Evolution element trait does not exist here (the parent's
+ *       GE bridge ships neoforge-only), so the clear forgets nothing beyond
+ *       the record and the storage - the trait calls land with the GE
+ *       fabric integration.</li>
+ * </ul>
+ ^/
+public final class ClearCoreAction {
+
+    /^* A second confirm press must land within 5 seconds of the first. ^/
+    public static final long CONFIRM_WINDOW_TICKS = 100L;
+
+    /^* The armed-destroy timestamps per player; absence = not armed. ^/
+    private static final Map<UUID, Long> ARMED = new HashMap<>();
+
+    private ClearCoreAction() {
+    }
+
+    /^* One sneak press against a given core stack; the silent rows stay silent. ^/
+    public static void handle(ServerPlayer player, ItemStack stack) {
+        handle(player, stack, PseudocoreCuriosConfig.clearAction());
+    }
+
+    /^*
+     * The same press with the mode injected - the entry the tests drive, so
+     * no test ever mutates the live config across a delayed hop.
+     ^/
+    public static void handle(ServerPlayer player, ItemStack stack, ClearActionMode mode) {
+        boolean live = stack.get(ModDataComponents.CONTAINED_MOB.get()) != null;
+        boolean dead = stack.has(ModLinkageComponents.DEAD_MOB.get());
+
+        if (!live && !dead) {
+            return; // empty: silent no-op, no cooldown (#15)
+        }
+        if (dead && !live) {
+            // The record's explicit exit - instant, whatever the config says.
+            stack.remove(ModLinkageComponents.DEAD_MOB.get());
+            return;
+        }
+
+        // Filled (possibly with stale death data): the shared throttle.
+        if (ReleaseRecallAction.checkCooldown(player) != null) {
+            return; // locked out; the next allowed press warns/executes
+        }
+
+        if (mode == ClearActionMode.RELEASE) {
+            ReleaseRecallAction.releaseNow(player, stack);
+            if (stack.has(ModLinkageComponents.DEAD_MOB.get())) {
+                // Coexistence rule (#14): the configured action empties the
+                // live mob, the record goes with it.
+                stack.remove(ModLinkageComponents.DEAD_MOB.get());
+            }
+            return;
+        }
+
+        // DESTROY: two-step confirm.
+        long now = player.level().getGameTime();
+        Long armedAt = ARMED.get(player.getUUID());
+        if (armedAt == null || now - armedAt > CONFIRM_WINDOW_TICKS) {
+            ARMED.put(player.getUUID(), now);
+            player.displayClientMessage(Component.translatable(
+                    "pseudocore_curios.message.clear_confirm", stack.getHoverName())
+                    .withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+        ARMED.remove(player.getUUID());
+        stack.remove(ModDataComponents.CONTAINED_MOB.get());
+        stack.remove(ModLinkageComponents.DEAD_MOB.get());
+    }
+}
+
+*///?}

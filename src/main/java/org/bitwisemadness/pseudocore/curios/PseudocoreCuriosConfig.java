@@ -123,4 +123,50 @@ public final class PseudocoreCuriosConfig {
         }
     }
 }
-//?}
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.curios;
+
+import org.bitwisemadness.pseudocore.curios.hotkey.ClearActionMode;
+
+/^*
+ * The fabric twin of the neoforge config: the same accessor surface, backed
+ * by the shipped defaults. The neoforge values are server-tunable through
+ * {@code pseudocore-server.toml}; this loader's override layer (a TOML or
+ * JSON read at init) lands in the next increment, so every getter's answer
+ * is the documented default until then - the same posture the parent's
+ * fabric config shipped with.
+ *
+ * <p>The defaults are not arbitrary: {@code clearAction} fail-opens to
+ * RELEASE (the destructive path is only ever reached by an explicit, valid
+ * value - the neoforge read does exactly that for an unloaded config), and
+ * the death-save block answers permissively only where the death-side
+ * features tolerate absence.</p>
+ ^/
+public final class PseudocoreCuriosConfig {
+
+    /^* What the clear gesture does to a filled core (#15): the default. ^/
+    public static ClearActionMode clearAction() {
+        return ClearActionMode.RELEASE;
+    }
+
+    /^* The damage sources death-preserve reacts to: the shipped defaults. ^/
+    public static java.util.List<String> deathSaveDamageSources() {
+        return java.util.List.of("player", "arrow", "trident", "mob");
+    }
+
+    /^* Whether death-preserve reacts to cores outside the addon's slot. ^/
+    public static boolean deathSaveAllowNonSlotCores() {
+        return false;
+    }
+
+    /^* Whether death-preserve searches Corpse graves for the core. ^/
+    public static boolean deathSaveSearchCorpses() {
+        return true;
+    }
+
+    private PseudocoreCuriosConfig() {
+    }
+}
+
+*///?}

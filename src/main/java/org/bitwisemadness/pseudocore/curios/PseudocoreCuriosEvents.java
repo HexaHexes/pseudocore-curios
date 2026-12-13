@@ -121,4 +121,109 @@ public final class PseudocoreCuriosEvents {
         }
     }
 }
-//?}
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.curios;
+
+import java.util.UUID;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import org.bitwisemadness.pseudocore.curios.hotkey.ClearCoreAction;
+import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
+import org.bitwisemadness.pseudocore.curios.linkage.LinkageManager;
+import org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
+
+/^*
+ * Server-side wiring for linkage tracking and the press triggers (#8, #34)
+ * on fabric: the same three listeners through this loader's seams.
+ *
+ * <p>The release listener registers on the parent's fabric release event
+ * (the same three-sided stamp/tag/record sequence); the unload listener is
+ * fabric's entity-unload event, which fires exactly at the chunk-unload
+ * moment the refresh needs; and the air click rides {@code UseItemCallback},
+ * which - like the hotkey's entity hook - fires before the vanilla flow
+ * consumes the click.</p>
+ *
+ * <p>The air click is server-side only: a consumed client result would stop
+ * the use packet from ever reaching the server, the same packet discipline
+ * the entity hook already applies. The mastery award does not ride this side
+ * yet (ability-core's fabric build has no API surface in its Phase 1).</p>
+ ^/
+public final class PseudocoreCuriosEvents {
+
+    private PseudocoreCuriosEvents() {
+    }
+
+    /** Called from the fabric entrypoint. ^/
+    public static void register() {
+        PseudocoreReleaseEvent.EVENT.register(PseudocoreCuriosEvents::onRelease);
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_UNLOAD
+                .register(PseudocoreCuriosEvents::onEntityUnload);
+        net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT
+                .register(PseudocoreCuriosEvents::onRightClickItem);
+    }
+
+    /** One integration point (pseudocore #106): stamp, tag, record. ^/
+    private static void onRelease(PseudocoreReleaseEvent event) {
+        if (event.releaser() == null) {
+            // Dispenser-style releases have no store to record into; not tracked.
+            return;
+        }
+        LinkageManager.remember(event.releaser(), event.stack(), event.released());
+    }
+
+    /**
+     * A tagged mob unloading: the same last-moment refresh as the neoforge
+     * entity-leave listener - this is what keeps the loaded-chunks-only
+     * recall's unreachable message accurate (#8, #12).
+     ^/
+    private static void onEntityUnload(Entity mob, net.minecraft.server.level.ServerLevel serverLevel) {
+        UUID linkage = LinkageManager.taggedLinkage(mob);
+        if (linkage == null) {
+            return;
+        }
+        UUID owner = LinkageManager.taggedOwner(mob);
+        if (owner == null) {
+            return;
+        }
+        ServerPlayer player = serverLevel.getServer().getPlayerList().getPlayer(owner);
+        if (player != null) {
+            LinkageManager.record(player, mob, linkage);
+        }
+    }
+
+    /**
+     * Right-click with a core in hand (#34): the air-click equivalent of the
+     * hotkey. The same gates as the neoforge listener - the namespace-based
+     * {@code isCore} predicate (#48), the sneak-priority clear gesture (#15),
+     * the shared cooldown - minus the mastery funnel (2e-2's note).
+     ^/
+    private static net.minecraft.world.InteractionResultHolder<ItemStack> onRightClickItem(
+            net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.level.Level world,
+            net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!ReleaseRecallAction.isCore(stack.getItem())) {
+            return net.minecraft.world.InteractionResultHolder.pass(stack);
+        }
+        if (world.isClientSide()) {
+            // The packet discipline: a consumed client result would stop the
+            // use packet from reaching the server.
+            return net.minecraft.world.InteractionResultHolder.pass(stack);
+        }
+        ServerPlayer serverPlayer = (ServerPlayer) player;
+        if (serverPlayer.isShiftKeyDown()) {
+            // The clear gesture (#15) outranks the press while sneaking.
+            ClearCoreAction.handle(serverPlayer, stack);
+            return net.minecraft.world.InteractionResultHolder.success(stack);
+        }
+        var refusal = ReleaseRecallAction.press(serverPlayer, stack);
+        return refusal == null
+                ? net.minecraft.world.InteractionResultHolder.success(stack)
+                : net.minecraft.world.InteractionResultHolder.pass(stack);
+    }
+}
+*///?}
