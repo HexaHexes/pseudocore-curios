@@ -56,12 +56,29 @@ repositories {
     maven { url = 'https://maven.wispforest.io/releases' }
     maven { url = 'https://maven.fabricmc.net' }
     mavenCentral()
+    // The parent mod's fabric build resolves from its own GitHub Packages
+    // maven (the neoforge node already reads the bare-coordinate twin).
+    maven {
+        name = 'GitHubPackagesPseudocore'
+        url = uri('https://maven.pkg.github.com/HexaHexes/pseudocore')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR') ?: project.findProperty('gpr.user')
+            password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
+        }
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${mc}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
+    // The networking (the recall payload) and the keybinding (the hotkey)
+    // modules; the whole-api coordinate is the fleet's 1.21.1 endpoint pin.
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1"
+    // The parent: the press flow releases and recalls through its Phase-1
+    // APIs (PseudocoreItem.releaseContained / tryCapture). Compile-and-run
+    // (the addon never bundles it; fabric.mod.json depends on pseudocore).
+    modImplementation "org.bitwisemadness.pseudocore:pseudocore:fabric-1.21.1-${property('pseudocore_fabric_version')}"
 
     // The slot system this node reads. Compile-only: the published jar never
     // bundles it, and the player's game supplies it (fabric.mod.json depends
