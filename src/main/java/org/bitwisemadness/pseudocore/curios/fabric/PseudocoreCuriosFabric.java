@@ -23,6 +23,7 @@ public final class PseudocoreCuriosFabric implements ModInitializer {
         PseudocoreSlotApiHolder.set(new AccessoriesSlotApi(
                 PseudocoreCuriosConstants.SLOT_ID, PseudocoreCuriosConstants.SLOT_COUNT));
         org.bitwisemadness.pseudocore.curios.PseudocoreCuriosEvents.register();
+        org.bitwisemadness.pseudocore.curios.death.DeathPreserveEvents.register();
         PseudocoreCuriosConstants.LOGGER.info("Pseudocore Curios (fabric) initialized - slot system: Accessories");
     }
 }

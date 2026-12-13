@@ -150,19 +150,28 @@ public final class PseudocoreCuriosConfig {
         return ClearActionMode.RELEASE;
     }
 
-    /^* The damage sources death-preserve reacts to: the shipped defaults. ^/
-    public static java.util.List<String> deathSaveDamageSources() {
-        return java.util.List.of("player", "arrow", "trident", "mob");
+    /^* The damage types that trigger preservation; empty = save from nothing. ^/
+    public static boolean damageSourceAllowed(String typeId) {
+        // The neoforge config's shipped defaults, mirrored: mob and player
+        // melee attacks only - void and friends stay lethal by omission.
+        return java.util.List.of("minecraft:mob_attack", "minecraft:player_attack")
+                .contains(typeId);
     }
 
-    /^* Whether death-preserve reacts to cores outside the addon's slot. ^/
-    public static boolean deathSaveAllowNonSlotCores() {
+    /^* May the search widen beyond the addon's slot into the inventory? ^/
+    public static boolean allowNonSlotCores() {
+        // The neoforge default: slot-only - the widening is opt-in there too.
         return false;
     }
 
-    /^* Whether death-preserve searches Corpse graves for the core. ^/
-    public static boolean deathSaveSearchCorpses() {
-        return true;
+    /^*
+     * May the search also look inside the owner's corpse? The Corpse mod
+     * ships no fabric build at all (its CurseForge file list carries neoforge
+     * and forge jars only), so this leg is absent on this loader: always
+     * false, and the caller drops the leg entirely.
+     ^/
+    public static boolean searchCorpses() {
+        return false;
     }
 
     private PseudocoreCuriosConfig() {
