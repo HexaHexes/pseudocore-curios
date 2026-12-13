@@ -128,30 +128,80 @@ public final class PseudocoreCuriosConfig {
 package org.bitwisemadness.pseudocore.curios;
 
 import org.bitwisemadness.pseudocore.curios.hotkey.ClearActionMode;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /^*
- * The fabric twin of the neoforge config: the same accessor surface, backed
- * by the shipped defaults. The neoforge values are server-tunable through
- * {@code pseudocore-server.toml}; this loader's override layer (a TOML or
- * JSON read at init) lands in the next increment, so every getter's answer
- * is the documented default until then - the same posture the parent's
- * fabric config shipped with.
+ * The fabric twin of the neoforge config: the same accessor surface,
+ * backed by the shipped defaults and overridable through
+ * {@code config/pseudocore_curios.json} - a flat, primitive-only file read
+ * once at init (the entrypoint's register call), whose every key is
+ * optional and whose every malformed or absent answer falls back to the
+ * same default the neoforge read produces. Fail-open parity: the neoforge
+ * read answers with the defaults whenever the config has not loaded, and
+ * this side does the same whenever the file is absent, unreadable or
+ * wrong.
  *
  * <p>The defaults are not arbitrary: {@code clearAction} fail-opens to
  * RELEASE (the destructive path is only ever reached by an explicit, valid
- * value - the neoforge read does exactly that for an unloaded config), and
- * the death-save block answers permissively only where the death-side
- * features tolerate absence.</p>
+ * value), and the death-save block mirrors the neoforge TOML's shipped
+ * defaults.</p>
  ^/
 public final class PseudocoreCuriosConfig {
 
+    private static com.google.gson.JsonObject overrides;
+
+    /^*
+     * Reads {@code config/pseudocore_curios.json} when present. Every key
+     * is optional; an unreadable or malformed file logs and leaves the
+     * defaults standing - the config never blocks startup.
+     ^/
+    public static void register() {
+        try {
+            var path = net.fabricmc.loader.api.FabricLoader.getInstance()
+                    .getConfigDir().resolve("pseudocore_curios.json");
+            if (!java.nio.file.Files.exists(path)) {
+                return;
+            }
+            try (var reader = java.nio.file.Files.newBufferedReader(path)) {
+                overrides = com.google.gson.JsonParser.parseReader(reader)
+                        .getAsJsonObject();
+            }
+            PseudocoreCuriosConstants.LOGGER.info(
+                    "Loaded the fabric config overrides from {}", path);
+        } catch (Exception configNoise) {
+            PseudocoreCuriosConstants.LOGGER.warn(
+                    "Could not read the fabric config overrides; the defaults stand: {}",
+                    configNoise.toString());
+        }
+    }
+
+    private static String stringKey(String key) {
+        var value = overrides == null ? null : overrides.get(key);
+        return value == null || value.isJsonNull() ? null : value.getAsString();
+    }
+
+    private static boolean booleanKey(String key, boolean fallback) {
+        var value = overrides == null ? null : overrides.get(key);
+        return value == null || value.isJsonNull() ? fallback : value.getAsBoolean();
+    }
+
     /^* What the clear gesture does to a filled core (#15): the default. ^/
     public static ClearActionMode clearAction() {
-        return ClearActionMode.RELEASE;
+        String raw = stringKey("clearAction");
+        return raw == null ? ClearActionMode.RELEASE : ClearActionMode.parse(raw);
     }
 
     /^* The damage types that trigger preservation; empty = save from nothing. ^/
     public static boolean damageSourceAllowed(String typeId) {
+        var value = overrides == null ? null : overrides.get("deathSaveDamageSources");
+        if (value != null && value.isJsonArray()) {
+            for (var entry : value.getAsJsonArray()) {
+                if (entry.getAsString().equals(typeId)) {
+                    return true;
+                }
+            }
+            return false;
+        }
         // The neoforge config's shipped defaults, mirrored: mob and player
         // melee attacks only - void and friends stay lethal by omission.
         return java.util.List.of("minecraft:mob_attack", "minecraft:player_attack")
@@ -161,7 +211,7 @@ public final class PseudocoreCuriosConfig {
     /^* May the search widen beyond the addon's slot into the inventory? ^/
     public static boolean allowNonSlotCores() {
         // The neoforge default: slot-only - the widening is opt-in there too.
-        return false;
+        return booleanKey("deathSaveAllowNonSlotCores", false);
     }
 
     /^*
