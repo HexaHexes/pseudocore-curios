@@ -1,4 +1,3 @@
-//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -6,8 +5,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+//? if neoforge {
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.bitwisemadness.pseudocore.curios.client.ClientWaypoint;
+//?}
 import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
@@ -18,7 +19,7 @@ import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
  * numbers that line prints (same rounding, same record), so the waypoint
  * and the message can never disagree. The client drops it into Xaero's
  * waypoint list when Xaero is there; without Xaero the payload is simply
- * dropped ({@link ClientWaypoint} gates on the mod).</p>
+ * dropped ({@code ClientWaypoint} gates on the mod).</p>
  *
  * @param name      the mob's display name - the waypoint's name
  * @param x         last-known position, rounded
@@ -46,6 +47,7 @@ public record UnreachableRecallS2C(String name, int x, int y, int z, String dime
         return TYPE;
     }
 
+    //? if neoforge {
     /**
      * Client-side hop onto the main thread: Xaero's waypoint storage is
      * client world state and never touched from the network thread.
@@ -53,5 +55,5 @@ public record UnreachableRecallS2C(String name, int x, int y, int z, String dime
     public static void handle(UnreachableRecallS2C payload, IPayloadContext context) {
         context.enqueueWork(() -> ClientWaypoint.mark(payload));
     }
+    //?}
 }
-//?}
