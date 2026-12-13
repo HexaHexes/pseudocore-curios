@@ -1,16 +1,17 @@
-//? if neoforge {
 package org.bitwisemadness.pseudocore.curios.net;
 
+//? if neoforge {
+import org.bitwisemadness.abilitycore.api.MasteryAwards;
+import org.bitwisemadness.abilitycore.api.MasteryTrigger;
+import org.bitwisemadness.pseudocore.curios.compat.AbilityCoreBridge;
+//?}
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
+//? if neoforge {
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.bitwisemadness.abilitycore.api.MasteryAwards;
-import org.bitwisemadness.abilitycore.api.MasteryTrigger;
-import org.bitwisemadness.pseudocore.curios.compat.AbilityCoreBridge;
-import org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction;
+//?}
 import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
 
 /**
@@ -19,7 +20,7 @@ import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
  * <p>Carries no content on purpose - it is a press, not an instruction. Every
  * decision (does the sender have the slot, is a core in it, is the cooldown
  * fresh, is the core filled) is the server's to make in
- * {@link ReleaseRecallAction}; the client's own slot view only decides whether
+ * {@code ReleaseRecallAction}; the client's own slot view only decides whether
  * the press is worth sending at all, and a stale client view can therefore
  * never make the server do the wrong thing.</p>
  */
@@ -37,6 +38,7 @@ public record ReleaseRecallC2S() implements CustomPacketPayload {
         return TYPE;
     }
 
+    //? if neoforge {
     /**
      * Handles the press on the server thread.
      *
@@ -48,8 +50,8 @@ public record ReleaseRecallC2S() implements CustomPacketPayload {
      */
     public static void handle(ReleaseRecallC2S payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer player) {
-                if (ReleaseRecallAction.handle(player) == null) {
+            if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+                if (org.bitwisemadness.pseudocore.curios.hotkey.ReleaseRecallAction.handle(player) == null) {
                     // the hotkey never enters core's pipeline - award here;
                     // a null refusal is the press having happened (REQ-CORE-12)
                     MasteryAwards.award(player, AbilityCoreBridge.PRESS_ID,
@@ -58,5 +60,5 @@ public record ReleaseRecallC2S() implements CustomPacketPayload {
             }
         });
     }
+    //?}
 }
-//?}
