@@ -13,6 +13,7 @@ public final class PseudocoreCuriosClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientHotkey.register();
+        DeathCoreClient.register();
         // The waypoint hop's client half: the unreachable-recall payload.
         // Fabric executes play receivers on the client thread, so the
         // Xaero storage access needs no hop.
