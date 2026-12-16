@@ -62,4 +62,54 @@ public final class CuriosBarEvents {
         }
     }
 }
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.curios.compat;
+
+import io.wispforest.accessories.api.events.AccessoryChangeCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
+
+/^*
+ * The ability-hotbar seam's event half (#72) on fabric: the login and the
+ * content-change seeds. Accessories has no mod bus - the listeners
+ * register explicitly from the entrypoint ({@code register()}), and the
+ * content-change event is Accessories' diff-based
+ * {@link AccessoryChangeCallback} (fired from a {@code LivingEntity.tick}
+ * mixin, server-side only, up to one tick behind Curios' immediate push -
+ * the seed is an idempotent overwrite, so the latency is invisible).
+ * Every body starts with the bridge's {@code isLoaded()} gate - the
+ * {@code IafHornAccess} rule, so ability-hotbar stays optional.
+ ^/
+public final class CuriosBarEvents {
+
+    private CuriosBarEvents() {
+    }
+
+    /^* Called from the fabric entrypoint at init, after the bridge's register. ^/
+    public static void register() {
+        // The login seed (the PlayerLoggedInEvent analogue): the bar is
+        // seeded before the player can wheel to it (#72).
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            if (CuriosBarBridge.isLoaded()) {
+                CuriosBarBridge.seed(handler.getPlayer());
+            }
+        });
+        // The content-change seed (the CurioChangeEvent analogue):
+        // equip/unequip re-derives the whole bar. Filtered to our slot
+        // group's name - never seed from someone else's changes.
+        AccessoryChangeCallback.EVENT.register((previous, current, reference, stateChange) -> {
+            if (!CuriosBarBridge.isLoaded()) {
+                return;
+            }
+            if (!PseudocoreCuriosConstants.SLOT_ID.equals(reference.slotName())) {
+                return;
+            }
+            if (reference.entity() instanceof net.minecraft.server.level.ServerPlayer player) {
+                CuriosBarBridge.seed(player);
+            }
+        });
+    }
+}
+*/
 //?}
