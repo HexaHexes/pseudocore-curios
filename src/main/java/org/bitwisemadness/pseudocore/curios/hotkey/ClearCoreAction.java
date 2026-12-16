@@ -147,10 +147,10 @@ import org.bitwisemadness.pseudocore.registry.ModDataComponents;
  * <ul>
  *   <li>the dragon line is absent from the parent's fabric build, so "live"
      *   means the beast line's storage only;</li>
- *   <li>the Gear Evolution element trait does not exist here (the parent's
- *       GE bridge ships neoforge-only), so the clear forgets nothing beyond
- *       the record and the storage - the trait calls land with the GE
- *       fabric integration.</li>
+ *   <li>the Gear Evolution element trait rides the parent's fabric bridge
+ *       (the read and the clear are loader-neutral component data); the
+ *       write side lands with the dragon line, so a fabric clear forgets
+ *       the specialization exactly like the neoforge clear does.</li>
  * </ul>
  ^/
 public final class ClearCoreAction {
@@ -183,6 +183,8 @@ public final class ClearCoreAction {
         if (dead && !live) {
             // The record's explicit exit - instant, whatever the config says.
             stack.remove(ModLinkageComponents.DEAD_MOB.get());
+            // This is a clear too (#60): the core forgets its element.
+            org.bitwisemadness.pseudocore.util.GearEvolutionBridge.clearSpecialization(stack);
             return;
         }
 
@@ -214,6 +216,9 @@ public final class ClearCoreAction {
         ARMED.remove(player.getUUID());
         stack.remove(ModDataComponents.CONTAINED_MOB.get());
         stack.remove(ModLinkageComponents.DEAD_MOB.get());
+        // The element trait (#60): a cleared core forgets its dragon
+        // element too - back to "never held one" for the branch evolution.
+        org.bitwisemadness.pseudocore.util.GearEvolutionBridge.clearSpecialization(stack);
     }
 }
 
