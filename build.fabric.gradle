@@ -69,6 +69,16 @@ repositories {
             password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
         }
     }
+    // The ability-hotbar seam's fabric jar resolves from its own GitHub
+    // Packages maven (the neoforge node reads the same project).
+    maven {
+        name = 'GitHubPackagesAbilityHotbar'
+        url = uri('https://maven.pkg.github.com/HexaHexes/ability-hotbar')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR') ?: project.findProperty('gpr.user')
+            password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
+        }
+    }
 }
 
 dependencies {
@@ -82,6 +92,16 @@ dependencies {
     // APIs (PseudocoreItem.releaseContained / tryCapture). Compile-and-run
     // (the addon never bundles it; fabric.mod.json depends on pseudocore).
     modImplementation "org.bitwisemadness.pseudocore:pseudocore:fabric-1.21.1-${property('pseudocore_fabric_version')}"
+
+    // The ability-hotbar seam: the bar registration, the scopes and the
+    // seeding compile against the real API (the fabric jar carries the
+    // 2h-2 surface - the content providers, the scopes, the seeded
+    // assignments and the S2C sync). Compile-only: the published jar never
+    // bundles it, and the bridge gates every call on the mod presence at
+    // runtime (the IafHornAccess rule - hotbar types appear only inside
+    // methods whose callers gate on isLoaded()).
+    def abilityHotbarFabricVersion = '1.0.2-alpha.12'
+    modCompileOnly "org.bitwisemadness.abilityhotbar:ability_hotbar:fabric-1.21.1-${abilityHotbarFabricVersion}"
 
     // The slot system this node reads. Compile-only: the published jar never
     // bundles it, and the player's game supplies it (fabric.mod.json depends

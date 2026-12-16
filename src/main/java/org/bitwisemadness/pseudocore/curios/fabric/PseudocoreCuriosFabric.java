@@ -22,6 +22,13 @@ public final class PseudocoreCuriosFabric implements ModInitializer {
         ModAttachments.register();
         PseudocoreSlotApiHolder.set(new AccessoriesSlotApi(
                 PseudocoreCuriosConstants.SLOT_ID, PseudocoreCuriosConstants.SLOT_COUNT));
+        // The ability-hotbar seam (#72): the bar registers when the mod is
+        // installed, then the login and content-change seeds. Optional
+        // dependency - both calls no-op without it.
+        if (org.bitwisemadness.pseudocore.curios.compat.CuriosBarBridge.isLoaded()) {
+            org.bitwisemadness.pseudocore.curios.compat.CuriosBarBridge.register();
+        }
+        org.bitwisemadness.pseudocore.curios.compat.CuriosBarEvents.register();
         org.bitwisemadness.pseudocore.curios.PseudocoreCuriosEvents.register();
         org.bitwisemadness.pseudocore.curios.death.DeathPreserveEvents.register();
         PseudocoreCuriosConstants.LOGGER.info("Pseudocore Curios (fabric) initialized - slot system: Accessories");

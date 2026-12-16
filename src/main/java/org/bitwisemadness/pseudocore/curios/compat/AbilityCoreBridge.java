@@ -62,9 +62,8 @@ import org.bitwisemadness.pseudocore.curios.shared.PseudocoreCuriosConstants;
  */
 public final class AbilityCoreBridge {
 
-    /** The press ability's id (registered on core's abilities registry). */
-    public static final ResourceLocation PRESS_ID = ResourceLocation.fromNamespaceAndPath(
-            PseudocoreCuriosConstants.MOD_ID, "press");
+    /** The press ability's id - the shared constant (the fabric bar arm reads it). */
+    public static final ResourceLocation PRESS_ID = PseudocoreCuriosConstants.PRESS_ID;
 
     /** XP one press grants (REQ-CORE-12); packs retune it via the datapack overlay. */
     public static final double PRESS_XP = 10.0;

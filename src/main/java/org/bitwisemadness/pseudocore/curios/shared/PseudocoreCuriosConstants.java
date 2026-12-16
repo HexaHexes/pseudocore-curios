@@ -14,6 +14,11 @@ public final class PseudocoreCuriosConstants {
     public static final String MOD_ID = "pseudocore_curios";
     public static final String SLOT_ID = "pseudocore";
     public static final int SLOT_COUNT = 6;
+
+    /** The press ability's id (registered on core's abilities registry). */
+    public static final net.minecraft.resources.ResourceLocation PRESS_ID =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "press");
+
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private PseudocoreCuriosConstants() {
