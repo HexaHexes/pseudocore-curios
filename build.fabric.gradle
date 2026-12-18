@@ -79,6 +79,17 @@ repositories {
             password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
         }
     }
+    // Ability core resolves from its own GitHub Packages maven (the
+    // neoforge node reads the same project): the ability-core seam's
+    // compile target on this loader.
+    maven {
+        name = 'GitHubPackagesAbilityCore'
+        url = uri('https://maven.pkg.github.com/HexaHexes/ability-core')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR') ?: project.findProperty('gpr.user')
+            password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
+        }
+    }
 }
 
 dependencies {
@@ -102,6 +113,16 @@ dependencies {
     // methods whose callers gate on isLoaded()).
     def abilityHotbarFabricVersion = '1.0.2-alpha.12'
     modCompileOnly "org.bitwisemadness.abilityhotbar:ability_hotbar:fabric-1.21.1-${abilityHotbarFabricVersion}"
+
+    // The ability-core seam: the press definition registers through the
+    // registry carrier's provider seam and the handlers through core's
+    // shared constants (the 2s surface, alpha.18). Compile-only - the
+    // IafHornAccess rule exactly as on the neoforge node (which compiles
+    // the optional dependency with plain compileOnly): the addon works
+    // fully without it (the hotkey path), the player's game supplies it,
+    // and the bridge gates every call on the mod presence at runtime.
+    def abilityCoreFabricVersion = '1.1.1-alpha.18'
+    modCompileOnly "org.bitwisemadness.abilitycore:ability_core:fabric-1.21.1-${abilityCoreFabricVersion}"
 
     // The slot system this node reads. Compile-only: the published jar never
     // bundles it, and the player's game supplies it (fabric.mod.json depends
