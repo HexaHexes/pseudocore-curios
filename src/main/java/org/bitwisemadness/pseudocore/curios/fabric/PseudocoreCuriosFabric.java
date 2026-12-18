@@ -29,6 +29,12 @@ public final class PseudocoreCuriosFabric implements ModInitializer {
             org.bitwisemadness.pseudocore.curios.compat.CuriosBarBridge.register();
         }
         org.bitwisemadness.pseudocore.curios.compat.CuriosBarEvents.register();
+        // The ability-core seam (#69): the press definition registers
+        // through core's registry carrier and the handlers through the
+        // shared constants. Optional dependency - no-ops without it.
+        if (org.bitwisemadness.pseudocore.curios.compat.AbilityCoreBridge.isLoaded()) {
+            org.bitwisemadness.pseudocore.curios.compat.AbilityCoreEvents.register();
+        }
         org.bitwisemadness.pseudocore.curios.PseudocoreCuriosEvents.register();
         org.bitwisemadness.pseudocore.curios.death.DeathPreserveEvents.register();
         PseudocoreCuriosConstants.LOGGER.info("Pseudocore Curios (fabric) initialized - slot system: Accessories");
